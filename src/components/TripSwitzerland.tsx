@@ -122,8 +122,8 @@ const TripSwitzerland: FC = () => {
               <div className={styles.highlightIcon}>
                 <TripIcon name={h.icon} />
               </div>
-              <div className={styles.highlightTitle}>{h.title}</div>
-              <div className={styles.highlightSub}>{h.sub}</div>
+              <div className={`${styles.highlightTitle} ${playfair.className}`}>{h.title}</div>
+              <div className={`${styles.highlightSub} ${caveat.className}`}>{h.sub}</div>
             </div>
           ))}
         </div>

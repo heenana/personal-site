@@ -263,52 +263,25 @@
   border-radius: 3px;
   box-shadow:
     0 1px 2px rgb(0 0 0 / 30%),
-    0 8px 20px rgb(0 0 0 / 30%);
-  padding: 28px 18px 22px;
-  position: relative;
+    0 8px 20px rgb(0 0 0 / 25%);
+  padding: 26px 18px 22px;
   text-align: center;
-  transform: rotate(-2deg);
   transition:
     transform var(--transition-normal),
     box-shadow var(--transition-normal);
 }
 
-.highlightCard:nth-child(even) {
-  transform: rotate(1.5deg);
-}
-
-.highlightCard::before {
-  background: var(--tape);
-  content: '';
-  height: 20px;
-  left: 50%;
-  position: absolute;
-  top: -10px;
-  transform: translateX(-50%) rotate(-4deg);
-  width: 64px;
-}
-
 .highlightCard:hover {
   box-shadow:
     0 2px 4px rgb(0 0 0 / 30%),
-    0 16px 32px rgb(89 150 146 / 22%);
-  transform: rotate(0) translateY(-6px);
+    0 16px 32px rgb(89 150 146 / 18%);
+  transform: translateY(-4px);
 }
 
 .highlightIcon {
-  height: 88px;
-  margin: 0 auto 12px;
-  transform: rotate(-4deg);
-  transition: transform var(--transition-normal);
-  width: 88px;
-}
-
-.highlightCard:nth-child(even) .highlightIcon {
-  transform: rotate(4deg);
-}
-
-.highlightCard:hover .highlightIcon {
-  transform: rotate(0) scale(1.08);
+  height: 84px;
+  margin: 0 auto 14px;
+  width: 84px;
 }
 
 .highlightIcon svg {
@@ -318,15 +291,18 @@
 }
 
 .highlightTitle {
+  border-top: 1px solid rgb(89 150 146 / 30%);
   color: var(--ink);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  margin-bottom: 4px;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin: 0 12px 2px;
+  padding-top: 12px;
 }
 
 .highlightSub {
-  color: var(--ink-soft);
-  font-size: var(--font-size-sm);
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-lg);
+  line-height: 1.2;
 }
 
 /* Route — a photo-stop journey line */
@@ -444,8 +420,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .highlightCard,
-  .highlightIcon {
+  .highlightCard {
     transition: none;
   }
 }
@@ -538,8 +513,8 @@
   .routeItem {
     align-content: center;
     align-items: center;
-    gap: 0 18px;
     display: grid;
+    gap: 0 18px;
     grid-template-columns: 60px minmax(0, 1fr);
     min-height: 92px;
     padding: 0 0 20px;

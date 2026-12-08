@@ -1,226 +1,189 @@
 import { FC, ReactNode } from 'react';
 
-// Hand-drawn sticker icons for the trip highlights (in place of emojis).
-// Each is drawn on a 96×96 canvas with a soft round "sticker" behind it.
+// Fine line drawings for the trip highlights: one ink weight and a single
+// terracotta accent, like the spot illustrations in a travel guide.
 
 const INK = '#2b2a27';
-const PAPER = '#fffdf8';
+const ACCENT = '#c4553a';
 
-const stroke = {
-  fill: 'none',
-  stroke: INK,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  strokeWidth: 3,
-};
-
-const outline = {
-  stroke: INK,
-  strokeLinejoin: 'round' as const,
-  strokeWidth: 3,
-};
-
-const Sticker: FC<{ tint: string; children: ReactNode }> = ({
-  tint,
-  children,
-}) => (
-  <svg aria-hidden="true" fill="none" viewBox="0 0 96 96">
-    <circle cx="48" cy="50" fill={tint} r="44" />
-    <circle
-      cx="48"
-      cy="50"
-      r="44"
-      stroke={INK}
-      strokeDasharray="2 7"
-      strokeLinecap="round"
-      strokeOpacity=".25"
-      strokeWidth="2"
-    />
+const Drawing: FC<{ children: ReactNode }> = ({ children }) => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    stroke={INK}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth="2"
+    viewBox="0 0 96 96"
+  >
     {children}
   </svg>
 );
 
 const CableCar: FC = () => (
-  <Sticker tint="#dce9e7">
-    <path d="M12 74 L34 50 L48 62 L64 42 L86 74Z" fill="#9cc0a0" {...outline} />
-    <path d="M28 57 L34 50 L40 55 L35 58Z M58 49 L64 42 L70 50 L64 52Z" fill={PAPER} />
-    <path d="M8 26 L90 14" {...stroke} />
-    <path d="M50 20 V30" {...stroke} />
-    <rect fill="#c4553a" height="26" rx="6" width="36" x="32" y="30" {...outline} />
-    <rect fill={PAPER} height="9" rx="2" width="10" x="37" y="36" />
-    <rect fill={PAPER} height="9" rx="2" width="10" x="53" y="36" />
-    <path d="M32 49 H68" stroke={PAPER} strokeWidth="3" />
-  </Sticker>
+  <Drawing>
+    {/* Peaks */}
+    <path d="M6 84 L30 52 L42 64 L60 38 L90 84" />
+    <path d="M54 46 L60 38 L66 47 L61 45 L58 48Z" />
+    {/* Cable + gondola */}
+    <path d="M6 22 L90 10" />
+    <path d="M50 16 V26" />
+    <path d="M42 26 H58" />
+    <rect fill="#f6f1e7" height="24" rx="4" stroke={ACCENT} width="32" x="34" y="28" />
+    <path d="M39 34 H47 V42 H39Z M53 34 H61 V42 H53Z" stroke={ACCENT} />
+    <path d="M34 47 H66" stroke={ACCENT} />
+    <path d="M6 84 H90" />
+  </Drawing>
 );
 
 // Oeschinensee: a Swiss cow with her bell
 const Cow: FC = () => (
-  <Sticker tint="#e4efd8">
+  <Drawing>
     {/* Horns */}
-    <path d="M34 26 Q26 22 26 14 Q32 18 38 22Z M62 26 Q70 22 70 14 Q64 18 58 22Z" fill="#f1e4c3" {...outline} strokeWidth="2.5" />
+    <path d="M35 24 Q28 22 27 13 Q34 16 39 21" />
+    <path d="M61 24 Q68 22 69 13 Q62 16 57 21" />
     {/* Ears */}
-    <ellipse cx="20" cy="36" fill="#b5653a" rx="11" ry="6" transform="rotate(-18 20 36)" {...outline} strokeWidth="2.5" />
-    <ellipse cx="76" cy="36" fill={PAPER} rx="11" ry="6" transform="rotate(18 76 36)" {...outline} strokeWidth="2.5" />
-    <ellipse cx="21" cy="36" fill="#e8a3a3" rx="6" ry="2.5" transform="rotate(-18 21 36)" />
-    <ellipse cx="75" cy="36" fill="#e8a3a3" rx="6" ry="2.5" transform="rotate(18 75 36)" />
+    <path d="M32 32 Q20 27 13 33 Q20 41 31 38" />
+    <path d="M64 32 Q76 27 83 33 Q76 41 65 38" />
     {/* Head */}
-    <path d="M30 30 Q48 18 66 30 Q72 46 66 60 H30 Q24 46 30 30Z" fill={PAPER} {...outline} />
-    {/* Brown patch over one eye + forehead tuft */}
-    <path d="M31 30 Q38 25 46 24 Q48 34 42 44 Q34 48 28 44 Q26 36 31 30Z" fill="#b5653a" />
-    <path d="M44 24 Q48 18 52 24 Q50 22 48 25 Q46 22 44 24Z" fill="#b5653a" {...outline} strokeWidth="2" />
+    <path d="M32 26 Q48 16 64 26 Q70 40 66 52 M32 26 Q26 40 30 52" />
+    {/* Patch */}
+    <path d="M36 27 Q42 24 46 25 Q47 34 41 38 Q35 38 33 33" />
     {/* Eyes */}
-    <circle cx="39" cy="41" fill={INK} r="3.2" />
-    <circle cx="57" cy="41" fill={INK} r="3.2" />
-    <circle cx="40" cy="40" fill={PAPER} r="1" />
-    <circle cx="58" cy="40" fill={PAPER} r="1" />
+    <circle cx="40" cy="42" fill={INK} r="1.8" stroke="none" />
+    <circle cx="56" cy="42" fill={INK} r="1.8" stroke="none" />
     {/* Muzzle */}
-    <ellipse cx="48" cy="60" fill="#f2b8b0" rx="20" ry="11" {...outline} />
-    <ellipse cx="41" cy="59" fill="#b86c66" rx="2.6" ry="3.4" />
-    <ellipse cx="55" cy="59" fill="#b86c66" rx="2.6" ry="3.4" />
-    <path d="M44 66 Q48 69 52 66" stroke={INK} strokeLinecap="round" strokeWidth="2" />
-    <circle cx="30" cy="50" fill="#e8879a" opacity=".6" r="3" />
-    <circle cx="66" cy="50" fill="#e8879a" opacity=".6" r="3" />
-    {/* Strap + brass bell */}
-    <path d="M28 66 Q48 78 68 66" stroke="#c4553a" strokeLinecap="round" strokeWidth="6" />
-    <path d="M32 69 L34 70 M40 72.5 L42 73 M54 73 L56 72.5 M62 70 L64 69" stroke={PAPER} strokeLinecap="round" strokeWidth="2" />
-    <rect fill="#8a5a38" height="5" rx="1.5" width="10" x="43" y="72" {...outline} strokeWidth="2" />
-    <path d="M40 77 H56 L60 90 Q48 93 36 90Z" fill="#e0b040" {...outline} />
-    <path d="M43 80 L41 88" stroke="#f7dc8a" strokeLinecap="round" strokeWidth="2.5" />
-    <circle cx="48" cy="92" fill="#8a5a38" r="2.4" {...outline} strokeWidth="1.5" />
-  </Sticker>
+    <ellipse cx="48" cy="58" rx="19" ry="10" />
+    <path d="M41 56 Q41 60 43 60 M55 56 Q55 60 53 60" />
+    {/* Strap + bell */}
+    <path d="M30 66 Q48 75 66 66" stroke={ACCENT} />
+    <path d="M42 73 H54 L57 86 Q48 89 39 86Z" stroke={ACCENT} />
+    <circle cx="48" cy="90" fill={ACCENT} r="1.8" stroke="none" />
+  </Drawing>
 );
 
 // Bachalpsee: a well-worn pair of hiking boots
-const Boot: FC<{ dark: string; leather: string }> = ({ dark, leather }) => (
+const BOOT = 'M4 0 H20 L22 24 Q34 27 36 38 V44 H0 V30 Q0 14 4 0Z';
+
+const Boot: FC<{ mask?: boolean }> = ({ mask }) => (
   <>
-    {/* Sole */}
-    <path d="M-1 44 H37 Q38 50 34 52 H1 Q-2 50 -1 44Z" fill={INK} />
-    {/* Upper */}
-    <path d="M3 2 H21 L23 24 Q35 27 37 38 V44 H-1 V30 Q-1 14 3 2Z" fill={leather} {...outline} />
-    {/* Toe cap + heel counter */}
-    <path d="M25 33 Q32 32 36 38 V44 H24 Q22 38 25 33Z" fill={dark} />
-    <path d="M-1 32 Q6 30 8 44 H-1Z" fill={dark} />
-    {/* Midsole stripe */}
-    <path d="M-1 44 H37" stroke="#f1e4c3" strokeWidth="2.5" />
-    {/* Padded collar */}
-    <rect fill="#f1e4c3" height="6" rx="3" width="22" x="1" y="-2" {...outline} strokeWidth="2.5" />
-    {/* Laces through hooks */}
-    <path d="M16 6 L22 12 M22 6 L16 12 M16 13 L23 19 M23 13 L16 19 M17 20 L25 26 M24 20 L18 26" stroke="#c4553a" strokeLinecap="round" strokeWidth="2" />
-    <circle cx="16" cy="6" fill="#e0b040" r="1.6" />
-    <circle cx="16" cy="13" fill="#e0b040" r="1.6" />
-    <circle cx="17" cy="20" fill="#e0b040" r="1.6" />
-    <path d="M22 4 Q30 0 28 8 M22 4 Q26 10 31 10" stroke="#c4553a" strokeLinecap="round" strokeWidth="2" />
+    {mask && <path d={BOOT} fill="#f6f1e7" stroke="none" />}
+    <path d={BOOT} />
+    <path d="M0 44 V49 H36 V44" />
+    <path d="M24 34 Q30 34 36 40" />
+    <path d="M3 3 H21" />
+    <path
+      d="M15 8 L21 13 M21 8 L15 13 M15 15 L22 20 M22 15 L16 20 M16 22 L24 27"
+      stroke={ACCENT}
+    />
   </>
 );
 
 const HikingBoots: FC = () => (
-  <Sticker tint="#f3e3c4">
-    {/* Ground + shadow */}
-    <ellipse cx="48" cy="82" fill="#8fbf7f" rx="38" ry="6" />
-    <path d="M14 80 L16 74 M18 80 L20 75 M80 80 L82 74 M76 80 L77 75" stroke="#3f7a4a" strokeLinecap="round" strokeWidth="2.5" />
-    {/* Back boot, then front boot overlapping */}
-    <g transform="translate(42 22)">
-      <Boot dark="#6b4128" leather="#94603c" />
+  <Drawing>
+    <g transform="translate(44 20)">
+      <Boot />
     </g>
-    <g transform="translate(20 28)">
-      <Boot dark="#7a4a2c" leather="#b07548" />
+    <g transform="translate(18 30)">
+      <Boot mask />
     </g>
-  </Sticker>
+    <path d="M8 84 H88" />
+    <path d="M14 84 L16 79 M19 84 L20 80 M78 84 L80 79 M83 84 L84 80" />
+  </Drawing>
 );
 
 const Paraglider: FC = () => (
-  <Sticker tint="#e3eef5">
-    <path d="M14 34 Q48 6 82 34 Q48 22 14 34Z" fill="#f2b230" {...outline} />
-    <path d="M36 20 Q38 26 38 28 M48 16 V25 M60 20 Q58 26 58 28" stroke={INK} strokeWidth="2" />
-    <path d="M26 28 Q34 26 38 27" stroke="#c4553a" strokeWidth="5" />
-    <path d="M58 27 Q64 26 70 28" stroke="#c4553a" strokeWidth="5" />
-    <path d="M18 33 L46 62 M38 28 L47 60 M58 28 L49 60 M78 33 L50 62" stroke={INK} strokeOpacity=".55" strokeWidth="1.5" />
-    <circle cx="48" cy="62" fill="#f6d7b8" r="5" {...outline} strokeWidth="2.5" />
-    <path d="M48 67 V76 M42 71 H54 M48 76 L43 84 M48 76 L53 84" {...stroke} strokeWidth="2.5" />
-    <path d="M14 66 Q18 60 24 64 Q28 58 33 64" {...stroke} stroke="#8e9ea8" strokeWidth="2.5" />
-    <path d="M66 78 Q70 72 76 76 Q80 70 85 76" {...stroke} stroke="#8e9ea8" strokeWidth="2.5" />
-  </Sticker>
+  <Drawing>
+    {/* Canopy */}
+    <path d="M14 32 Q48 6 82 32 Q48 22 14 32Z" stroke={ACCENT} />
+    <path
+      d="M30 24 Q32 28 32 29 M48 18 V26 M66 24 Q64 28 64 29"
+      stroke={ACCENT}
+    />
+    {/* Lines + pilot */}
+    <path
+      d="M15 32 L46 60 M32 29 L47 59 M64 29 L49 59 M81 32 L50 60"
+      strokeOpacity=".5"
+      strokeWidth="1.2"
+    />
+    <circle cx="48" cy="62" r="3.5" />
+    <path d="M48 66 V73 M43 69 H53 M48 73 L45 78 M48 73 L51 78" />
+    {/* Hills below */}
+    <path d="M6 94 Q22 84 38 90 Q56 80 72 88 Q82 85 90 90" />
+  </Drawing>
 );
 
 const Torii: FC = () => (
-  <Sticker tint="#fbe3d6">
-    <circle cx="48" cy="40" fill="#f6c27a" r="16" />
-    <path d="M14 26 Q48 18 82 26 L80 33 Q48 26 16 33Z" fill={INK} />
-    <rect fill="#d94a2b" height="7" rx="1.5" width="56" x="20" y="38" {...outline} strokeWidth="2.5" />
-    <rect fill="#d94a2b" height="50" rx="2" width="8" x="26" y="32" {...outline} strokeWidth="2.5" />
-    <rect fill="#d94a2b" height="50" rx="2" width="8" x="62" y="32" {...outline} strokeWidth="2.5" />
-    <rect fill={INK} height="6" rx="1" width="12" x="24" y="80" />
-    <rect fill={INK} height="6" rx="1" width="12" x="60" y="80" />
-  </Sticker>
+  <Drawing>
+    <path d="M12 24 Q48 16 84 24 L82 31 Q48 25 14 31Z" stroke={ACCENT} />
+    <path d="M20 40 H76 V46 H20Z" stroke={ACCENT} />
+    <path d="M28 31 V84 M36 31 V84 M60 31 V84 M68 31 V84" stroke={ACCENT} />
+    <path d="M46 31 V40 M50 31 V40" stroke={ACCENT} />
+    <path d="M24 84 H40 M56 84 H72" />
+    <path d="M6 88 H90" />
+  </Drawing>
 );
 
 const Matcha: FC = () => (
-  <Sticker tint="#e4efd8">
+  <Drawing>
     {/* Steam */}
-    <path d="M38 34 Q34 28 38 22 Q42 16 38 10 M50 32 Q46 26 50 20 Q54 14 50 8" stroke="#8e9ea8" strokeLinecap="round" strokeWidth="2.5" />
+    <path
+      d="M34 34 Q30 28 34 22 Q38 16 34 10 M46 32 Q42 26 46 20 Q50 14 46 8"
+      strokeOpacity=".55"
+    />
+    {/* Bowl */}
+    <path d="M12 46 H68 Q66 74 40 76 Q14 74 12 46Z" />
+    <path d="M30 76 V81 H50 V76" />
+    <ellipse cx="40" cy="46" rx="28" ry="6" />
+    {/* Whisked foam */}
+    <path d="M24 46 Q30 42 36 46 Q42 50 48 46 Q53 43 57 46" stroke={ACCENT} />
     {/* Bamboo whisk */}
-    <rect fill="#d9b27a" height="22" rx="3" width="8" x="72" y="34" {...outline} strokeWidth="2" />
-    <path d="M70 56 Q66 70 70 80 H82 Q86 70 82 56Z" fill="#ead6a8" {...outline} strokeWidth="2" />
-    <path d="M73 58 V78 M76 58 V79 M79 58 V78" stroke="#b89a64" strokeWidth="1.2" />
-    {/* Tea bowl */}
-    <path d="M14 48 H66 Q64 76 40 78 Q16 76 14 48Z" fill="#3f5a4a" {...outline} />
-    <path d="M18 60 Q40 66 62 60" stroke="#6e8a74" strokeWidth="3" />
-    <rect fill="#3f5a4a" height="5" rx="2" width="20" x="30" y="77" {...outline} strokeWidth="2" />
-    {/* Matcha with foam */}
-    <ellipse cx="40" cy="48" fill="#8fbf4a" rx="26" ry="7" {...outline} />
-    <path d="M28 48 Q34 44 40 48 Q46 52 52 48" stroke="#c9e39a" strokeLinecap="round" strokeWidth="2.5" />
-    <circle cx="33" cy="46" fill="#c9e39a" r="1.5" />
-    <circle cx="49" cy="51" fill="#c9e39a" r="1.2" />
-    {/* A happy little bowl */}
-    <circle cx="33" cy="66" fill={PAPER} r="1.8" />
-    <circle cx="47" cy="66" fill={PAPER} r="1.8" />
-    <path d="M37 69 Q40 72 43 69" stroke={PAPER} strokeLinecap="round" strokeWidth="1.8" />
-    <circle cx="28" cy="69" fill="#e8879a" opacity=".8" r="2.2" />
-    <circle cx="52" cy="69" fill="#e8879a" opacity=".8" r="2.2" />
-  </Sticker>
+    <path d="M76 34 V54" />
+    <path d="M72 34 H80" />
+    <path d="M72 56 Q68 70 72 82 H82 Q86 70 82 56Z" />
+    <path d="M75 60 V80 M77 59 V81 M79 60 V80" strokeWidth="1" />
+    <path d="M6 86 H90" />
+  </Drawing>
 );
 
 const Deer: FC = () => (
-  <Sticker tint="#efe6d3">
-    <path d="M34 26 Q28 16 30 8 M30 16 Q24 14 22 10 M62 26 Q68 16 66 8 M66 16 Q72 14 74 10" {...stroke} stroke="#7a5236" strokeWidth="3.5" />
-    <ellipse cx="26" cy="36" fill="#c58a5a" rx="11" ry="6" transform="rotate(-25 26 36)" {...outline} strokeWidth="2.5" />
-    <ellipse cx="70" cy="36" fill="#c58a5a" rx="11" ry="6" transform="rotate(25 70 36)" {...outline} strokeWidth="2.5" />
-    <path d="M32 34 Q48 22 64 34 Q68 56 56 72 Q48 80 40 72 Q28 56 32 34Z" fill="#c58a5a" {...outline} />
-    <ellipse cx="48" cy="68" fill="#f3e3cf" rx="10" ry="8" />
-    <ellipse cx="48" cy="64" fill={INK} rx="5" ry="3.5" />
-    <circle cx="40" cy="46" fill={INK} r="3.2" />
-    <circle cx="56" cy="46" fill={INK} r="3.2" />
-    <circle cx="41" cy="45" fill={PAPER} r="1" />
-    <circle cx="57" cy="45" fill={PAPER} r="1" />
-    <circle cx="36" cy="55" fill="#e8879a" opacity=".6" r="3" />
-    <circle cx="60" cy="55" fill="#e8879a" opacity=".6" r="3" />
-    <circle cx="44" cy="34" fill={PAPER} r="1.8" />
-    <circle cx="52" cy="32" fill={PAPER} r="1.8" />
-  </Sticker>
+  <Drawing>
+    {/* Antlers */}
+    <path d="M36 26 Q30 16 32 6 M32 15 Q25 13 22 8 M60 26 Q66 16 64 6 M64 15 Q71 13 74 8" />
+    {/* Ears */}
+    <path d="M34 32 Q22 26 14 32 Q22 40 34 37" />
+    <path d="M62 32 Q74 26 82 32 Q74 40 62 37" />
+    {/* Face */}
+    <path d="M34 30 Q48 20 62 30 Q66 52 56 70 Q48 78 40 70 Q30 52 34 30Z" />
+    <ellipse cx="48" cy="66" fill={INK} rx="4.5" ry="3" stroke="none" />
+    <circle cx="41" cy="45" fill={INK} r="2" stroke="none" />
+    <circle cx="55" cy="45" fill={INK} r="2" stroke="none" />
+    {/* Spots */}
+    <circle cx="45" cy="32" fill={ACCENT} r="1.6" stroke="none" />
+    <circle cx="52" cy="30" fill={ACCENT} r="1.6" stroke="none" />
+    <circle cx="49" cy="36" fill={ACCENT} r="1.4" stroke="none" />
+    {/* Collar */}
+    <path d="M40 76 Q48 82 56 76" stroke={ACCENT} />
+  </Drawing>
 );
 
 const Skyline: FC = () => (
-  <Sticker tint="#2f3c55">
-    <path d="M68 20 A10 10 0 1 0 76 34 A8 8 0 1 1 68 20Z" fill="#f6d36b" />
-    <circle cx="22" cy="28" fill={PAPER} r="1.6" />
-    <circle cx="36" cy="18" fill={PAPER} r="1.4" />
-    <circle cx="54" cy="24" fill={PAPER} r="1.6" />
-    <rect fill="#599692" height="46" width="16" x="16" y="40" {...outline} strokeWidth="2.5" />
-    <rect fill="#8e9ea8" height="58" width="18" x="38" y="28" {...outline} strokeWidth="2.5" />
-    <path d="M34 28 H60 L58 22 H36Z" fill="#f2b230" {...outline} strokeWidth="2.5" />
-    <rect fill="#c4553a" height="36" width="16" x="62" y="50" {...outline} strokeWidth="2.5" />
-    <g fill="#f6d36b">
-      <rect height="4" width="4" x="20" y="46" />
-      <rect height="4" width="4" x="20" y="58" />
-      <rect height="4" width="4" x="26" y="52" />
-      <rect height="4" width="4" x="42" y="36" />
-      <rect height="4" width="4" x="48" y="44" />
-      <rect height="4" width="4" x="42" y="54" />
-      <rect height="4" width="4" x="48" y="64" />
-      <rect height="4" width="4" x="66" y="56" />
-      <rect height="4" width="4" x="72" y="66" />
-    </g>
-  </Sticker>
+  <Drawing>
+    <path d="M70 12 A9 9 0 1 0 78 26 A7 7 0 1 1 70 12Z" />
+    {/* Tower */}
+    <path
+      d="M48 8 V16 M44 16 L38 84 M52 16 L58 84 M44 16 H52 M42 38 H54 M40 58 H56"
+      stroke={ACCENT}
+    />
+    <path d="M42 38 L54 58 M54 38 L42 58" stroke={ACCENT} strokeWidth="1.2" />
+    {/* Blocks */}
+    <path d="M10 84 V46 H26 V84 M26 84 V58 H36 V84 M60 84 V52 H74 V84 M74 84 V40 H86 V84" />
+    <path
+      d="M15 52 H21 M15 60 H21 M15 68 H21 M65 58 H69 M65 66 H69 M79 46 H81 M79 54 H81 M79 62 H81"
+      strokeWidth="1.4"
+    />
+    <path d="M6 84 H90" />
+  </Drawing>
 );
 
 export const tripIcons = {
