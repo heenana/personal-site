@@ -1,0 +1,171 @@
+import { DayPhoto } from './types';
+
+// Day-by-day photos from Wikimedia Commons, keyed by the day's date.
+// Files live in /public/trips; credit and license are shown on each card.
+
+export const switzerlandPhotos: Record<string, DayPhoto> = {
+  'Jun 19': {
+    alt: 'Chapel Bridge and the Water Tower in Lucerne',
+    credit: 'Ikiwaner',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Luzern_Kapellbruecke.jpg',
+    src: '/trips/switzerland/day-1.jpg',
+  },
+  'Jun 20': {
+    alt: 'A paddle steamer on Lake Lucerne below snowy peaks',
+    credit: 'JoachimKohler-HB',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:MS_Gotthard_vor_Brunnen_SZ.jpg',
+    src: '/trips/switzerland/day-2.jpg',
+  },
+  'Jun 21': {
+    alt: 'The view over Lake Lucerne from Pilatus Kulm',
+    credit: 'Tobi 87',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Esel-Pilatus_Kulm.jpg',
+    src: '/trips/switzerland/day-3.jpg',
+  },
+  'Jun 22': {
+    alt: 'Turquoise Oeschinensee beneath the cliffs above Kandersteg',
+    credit: 'Martin Thurnherr',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Oeschinensee_0437.jpg',
+    src: '/trips/switzerland/day-4.jpg',
+  },
+  'Jun 23': {
+    alt: 'Grindelwald village beneath the Eiger',
+    credit: 'Leonhard Lenz',
+    license: 'CC0',
+    source: 'https://commons.wikimedia.org/wiki/File:Grindelwald_village_seen_from_train_in_Grindelwald_2022-10-02_03.jpg',
+    src: '/trips/switzerland/day-5.jpg',
+  },
+  'Jun 24': {
+    alt: 'A paraglider over Interlaken',
+    credit: 'Christine Zenino',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Interlaken_(5355713983).jpg',
+    src: '/trips/switzerland/day-6.jpg',
+  },
+  'Jun 25': {
+    alt: 'Bachalpsee with the Schreckhorn behind',
+    credit: 'Roland Zumbühl',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Grindelwald_Bachalpsee.jpg',
+    src: '/trips/switzerland/day-7.jpg',
+  },
+  'Jun 26': {
+    alt: 'Zürich old town along the Limmat',
+    credit: 'Dietmar Rabich',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_(Schweiz),_Ufer_der_Limmat_--_2011_--_1390.jpg',
+    src: '/trips/switzerland/day-8.jpg',
+  },
+  'Jun 27': {
+    alt: 'Snowy Alps seen from a plane window on the flight home',
+    credit: 'Gerda Arendt',
+    license: 'CC0',
+    source: 'https://commons.wikimedia.org/wiki/File:Southern_Alps_from_airplane.jpg',
+    src: '/trips/switzerland/day-9.jpg',
+  },
+};
+
+export const japanPhotos: Record<string, DayPhoto> = {
+  'Nov 13': {
+    alt: 'Tokyo Tower and the city at night',
+    credit: 'David Kernan',
+    license: 'CC BY 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg',
+    src: '/trips/japan/day-1.jpg',
+  },
+  'Nov 14': {
+    alt: 'Kaminarimon gate at Sensō-ji under a blue sky',
+    credit: 'Kakidai',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Asakusa_Sensoji_Kaminarimon_2012.JPG',
+    src: '/trips/japan/day-2.jpg',
+  },
+  'Nov 15': {
+    alt: 'Taxis and neon signs in Shinjuku at night',
+    credit: 'Basile Morin',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Green_and_yellow_taxi_at_night_in_Yasukuni-dori_Avenue,_Shinjuku,_Tokyo.jpg',
+    src: '/trips/japan/day-3.jpg',
+  },
+  'Nov 16': {
+    alt: 'Yokohama Red Brick Warehouse on a sunny day',
+    credit: 'Kakidai',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Yokohama_Red_Brick_Warehouse_2012.JPG',
+    src: '/trips/japan/day-4.jpg',
+  },
+  'Nov 17': {
+    alt: 'Neon signs in Dōtonbori, Osaka',
+    credit: 'DXR',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Dotonbori_Neon_Sign,_Osaka_20190415_1.jpg',
+    src: '/trips/japan/day-5.jpg',
+  },
+  'Nov 18': {
+    alt: 'Osaka Castle above its outer moat',
+    credit: 'Martin Falbisoner',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg',
+    src: '/trips/japan/day-6.jpg',
+  },
+  'Nov 19': {
+    alt: 'A sika deer and fawn in Nara Park',
+    credit: 'Daniel Lu',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Sika_deer_doe_and_fawn_Nara_2026_dllu.jpg',
+    src: '/trips/japan/day-7.jpg',
+  },
+  'Nov 20': {
+    alt: 'Yasaka Pagoda (Hōkan-ji) rising above Yasaka-dōri',
+    credit: 'Basile Morin',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg',
+    src: '/trips/japan/day-8.jpg',
+  },
+  'Nov 21': {
+    alt: 'Kiyomizu-dera among autumn leaves',
+    credit: 'Martin Falbisoner',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg',
+    src: '/trips/japan/day-9.jpg',
+  },
+  'Nov 22': {
+    alt: 'The torii path at Fushimi Inari Taisha',
+    credit: 'Basile Morin',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg',
+    src: '/trips/japan/day-10.jpg',
+  },
+  'Nov 23': {
+    alt: 'Arashiyama bamboo forest',
+    credit: 'Basile Morin',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg',
+    src: '/trips/japan/day-11.jpg',
+  },
+  'Nov 24': {
+    alt: 'The giant chef on a Kappabashi Kitchen Town corner',
+    credit: 'Basile Morin',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg',
+    src: '/trips/japan/day-12.jpg',
+  },
+  'Nov 25': {
+    alt: 'Autumn maples in Shinjuku Gyoen',
+    credit: 'nesnad',
+    license: 'CC BY-SA 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Autumn_leaves_-_Shinjuku_gyoen_-_nov_2016.jpg',
+    src: '/trips/japan/day-13.jpg',
+  },
+  'Nov 26': {
+    alt: 'A shinkansen passing Mt. Fuji',
+    credit: 'MaedaAkihiko',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Series-N700a-Mt.Fuji.jpg',
+    src: '/trips/japan/day-14.jpg',
+  },
+};

@@ -27,6 +27,7 @@ const Header: FC = () => {
           <Link href="/about">About</Link>
           <Link href="/projects">Projects</Link>
           <Link href="/experience">Experience</Link>
+          <Link href="/trips">Trips</Link>
           <Link href="/recipes">Recipes</Link>
           <Link href="/contact">Contact</Link>
         </nav>
@@ -65,6 +66,9 @@ const Header: FC = () => {
           </Link>
           <Link href="/experience" onClick={closeMenu}>
             Experience
+          </Link>
+          <Link href="/trips" onClick={closeMenu}>
+            Trips
           </Link>
           <Link href="/recipes" onClick={closeMenu}>
             Recipes

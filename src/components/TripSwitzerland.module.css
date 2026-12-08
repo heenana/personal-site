@@ -1,0 +1,591 @@
+/* Shared trip detail styles (Switzerland, Japan) — travel journal look to match /trips */
+.container {
+  --paper: #f6f1e7;
+  --paper-shade: #ebe3d3;
+  --ink: #2b2a27;
+  --ink-soft: #6b665c;
+  --tape: rgb(89 150 146 / 55%);
+
+  background:
+    radial-gradient(circle at 15% 10%, rgb(89 150 146 / 8%), transparent 40%),
+    radial-gradient(circle at 85% 60%, rgb(89 150 146 / 6%), transparent 45%),
+    var(--color-background);
+  min-height: 100vh;
+}
+
+.main {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 64px 32px 96px;
+}
+
+/* Back Link */
+.backLink {
+  align-items: center;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  font-size: var(--font-size-sm);
+  gap: 8px;
+  margin-bottom: 40px;
+  transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+  color: var(--color-primary);
+}
+
+.backLink svg {
+  height: 16px;
+  width: 16px;
+}
+
+/* Hero — a big taped polaroid */
+.hero {
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 16px 40px rgb(0 0 0 / 35%);
+  margin-bottom: 64px;
+  padding: 18px 18px 0;
+  position: relative;
+  transform: rotate(-0.75deg);
+}
+
+.hero::before {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--tape) 0 8px,
+    rgb(89 150 146 / 40%) 8px 16px
+  );
+  content: '';
+  height: 30px;
+  left: 50%;
+  position: absolute;
+  top: -15px;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 140px;
+  z-index: 2;
+}
+
+.heroImage {
+  aspect-ratio: 21 / 9;
+  background: var(--paper-shade);
+  overflow: hidden;
+  position: relative;
+}
+
+.heroContent {
+  align-items: baseline;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  justify-content: space-between;
+  padding: 20px 8px 24px;
+}
+
+.heroTag {
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-2xl);
+  order: 2;
+  transform: rotate(-2deg);
+}
+
+.heroTitle {
+  color: var(--ink);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  order: 1;
+}
+
+.heroDates {
+  align-items: center;
+  color: var(--ink-soft);
+  display: flex;
+  flex-basis: 100%;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: 12px;
+  letter-spacing: 0.15em;
+  order: 3;
+  text-transform: uppercase;
+}
+
+.heroDates span {
+  background: var(--color-primary);
+  display: inline-block;
+  height: 1px;
+  width: 24px;
+}
+
+/* Postage stamp with perforated edges */
+.stamp {
+  align-items: center;
+  background: var(--paper);
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle 3px at 4px 4px, transparent 98%, #000) -4px -4px /
+      8px 8px;
+  padding: 6px;
+  position: absolute;
+  right: 18px;
+  transform: rotate(6deg);
+  z-index: 1;
+}
+
+.stampIcon,
+.stampCode {
+  border: 1px solid var(--color-primary);
+  display: block;
+  text-align: center;
+  width: 64px;
+}
+
+.stampIcon {
+  border-bottom: none;
+  font-size: 30px;
+  line-height: 50px;
+}
+
+.stampCode {
+  border-top: none;
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.2em;
+  padding-bottom: 4px;
+}
+
+/* Overview — paper train tickets */
+.overviewGrid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 72px;
+}
+
+.overviewCell {
+  background:
+    linear-gradient(
+      to right,
+      rgb(89 150 146 / 18%) 0 30px,
+      transparent 30px
+    ),
+    var(--paper);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 10px 24px rgb(0 0 0 / 30%);
+  color: var(--ink);
+  mask:
+    radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51%
+      100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51%
+      100% no-repeat;
+  padding: 18px 16px 18px 46px;
+  position: relative;
+  transform: rotate(-1.5deg);
+}
+
+.overviewCell:nth-child(even) {
+  transform: rotate(1.25deg);
+}
+
+/* Tear-off line between the stub and the ticket */
+.overviewCell::before {
+  border-left: 2px dashed rgb(61 107 104 / 45%);
+  bottom: 10px;
+  content: '';
+  left: 30px;
+  position: absolute;
+  top: 10px;
+}
+
+.overviewLabel {
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.overviewValue {
+  color: var(--ink);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.overviewSub {
+  color: #b8452c;
+  font-size: var(--font-size-xl);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+/* Section Header */
+.sectionHeader {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.sectionTitle {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.sectionLine {
+  border-top: 1.5px dashed rgb(89 150 146 / 60%);
+  flex: 1;
+}
+
+/* Highlights — little taped notes */
+.highlightsGrid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 64px;
+}
+
+.highlightCard {
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 8px 20px rgb(0 0 0 / 30%);
+  padding: 28px 18px 22px;
+  position: relative;
+  text-align: center;
+  transform: rotate(-2deg);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.highlightCard:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.highlightCard::before {
+  background: var(--tape);
+  content: '';
+  height: 20px;
+  left: 50%;
+  position: absolute;
+  top: -10px;
+  transform: translateX(-50%) rotate(-4deg);
+  width: 64px;
+}
+
+.highlightCard:hover {
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 30%),
+    0 16px 32px rgb(89 150 146 / 22%);
+  transform: rotate(0) translateY(-6px);
+}
+
+.highlightIcon {
+  height: 88px;
+  margin: 0 auto 12px;
+  transform: rotate(-4deg);
+  transition: transform var(--transition-normal);
+  width: 88px;
+}
+
+.highlightCard:nth-child(even) .highlightIcon {
+  transform: rotate(4deg);
+}
+
+.highlightCard:hover .highlightIcon {
+  transform: rotate(0) scale(1.08);
+}
+
+.highlightIcon svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.highlightTitle {
+  color: var(--ink);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 4px;
+}
+
+.highlightSub {
+  color: var(--ink-soft);
+  font-size: var(--font-size-sm);
+}
+
+/* Route — a photo-stop journey line */
+.routeSection {
+  margin-bottom: 72px;
+}
+
+.routeList {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+}
+
+.routeItem {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+  position: relative;
+  text-align: center;
+}
+
+/* dashed travel line through the centre of each photo */
+.routeItem::before {
+  border-top: 2px dashed rgb(224 122 95 / 70%);
+  content: '';
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 70px;
+}
+
+.routeItem:first-child::before {
+  left: 50%;
+}
+
+.routeItem:last-child::before {
+  right: 50%;
+}
+
+.routeDay {
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  height: 28px;
+  line-height: 28px;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.routeStop {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 8px 20px rgb(0 0 0 / 45%);
+  height: 72px;
+  margin: 6px 0 14px;
+  position: relative;
+  transition: transform 0.25s ease;
+  width: 72px;
+  z-index: 1;
+}
+
+.routePhoto {
+  border-radius: 50%;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.routeNumber {
+  align-items: center;
+  background: #c4553a;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  bottom: -6px;
+  color: var(--paper);
+  display: flex;
+  font-size: 11px;
+  font-weight: 700;
+  height: 24px;
+  justify-content: center;
+  position: absolute;
+  right: -6px;
+  width: 24px;
+}
+
+.routeItem:nth-child(even) .routeStop {
+  transform: rotate(4deg);
+}
+
+.routeItem:nth-child(odd) .routeStop {
+  transform: rotate(-3deg);
+}
+
+.routeItem:hover .routeStop {
+  transform: scale(1.12) rotate(0);
+}
+
+.routeLocation {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.routeType {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlightCard,
+  .highlightIcon {
+    transition: none;
+  }
+}
+
+/* Tablet */
+@media (width <= 968px) {
+  .main {
+    padding: 50px;
+  }
+
+  .overviewGrid,
+  .highlightsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heroTitle {
+    font-size: 60px;
+  }
+}
+
+/* Mobile */
+@media (width <= 640px) {
+  .main {
+    padding: 32px 20px 64px;
+  }
+
+  .hero {
+    padding: 12px 12px 0;
+    transform: rotate(-0.5deg);
+  }
+
+  .heroImage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .heroContent {
+    padding: 16px 4px 20px;
+  }
+
+  .heroTitle {
+    font-size: 48px;
+  }
+
+  .heroDates {
+    font-size: var(--font-size-xs);
+    gap: 8px;
+  }
+
+  .stamp {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .stampIcon,
+  .stampCode {
+    width: 48px;
+  }
+
+  .stampIcon {
+    font-size: 22px;
+    line-height: 36px;
+  }
+
+  .overviewGrid,
+  .highlightsGrid {
+    gap: 14px 16px;
+  }
+
+  .overviewCell {
+    padding: 14px 12px 14px 42px;
+  }
+
+  .overviewValue {
+    font-size: var(--font-size-xl);
+  }
+
+  .highlightsGrid {
+    row-gap: 24px;
+  }
+
+  .highlightCard {
+    padding: 24px 12px 18px;
+  }
+
+  .routeList {
+    grid-auto-flow: row;
+    padding: 0;
+  }
+
+  .routeItem {
+    align-content: center;
+    align-items: center;
+    gap: 0 18px;
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    min-height: 92px;
+    padding: 0 0 20px;
+    text-align: left;
+  }
+
+  .routeItem::before,
+  .routeItem:first-child::before,
+  .routeItem:last-child::before {
+    border-left: 2px dashed rgb(224 122 95 / 70%);
+    border-top: none;
+    inset: 0 auto 0 29px;
+  }
+
+  .routeItem:first-child::before {
+    top: 30px;
+  }
+
+  .routeItem:last-child::before {
+    bottom: auto;
+    height: 30px;
+  }
+
+  .routeStop {
+    align-self: start;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    height: 60px;
+    margin: 0;
+    width: 60px;
+  }
+
+  .routeDay,
+  .routeLocation,
+  .routeType {
+    grid-column: 2;
+  }
+
+  .routeDay {
+    font-size: var(--font-size-lg);
+    height: auto;
+    line-height: 1.2;
+    transform: none;
+  }
+
+  .routeLocation {
+    margin-bottom: 0;
+  }
+}

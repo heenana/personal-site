@@ -1,0 +1,222 @@
+/* Day-by-day journal pages (shared by trip detail pages) */
+.dayGrid {
+  display: grid;
+  gap: 40px 32px;
+  grid-template-columns: repeat(2, 1fr);
+  list-style: none;
+  margin-bottom: 48px;
+  padding-top: 12px;
+}
+
+.dayCard {
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 10px 26px rgb(0 0 0 / 32%);
+  color: var(--ink);
+  padding: 28px 24px 24px;
+  position: relative;
+  transform: rotate(-0.75deg);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.dayCard:nth-child(even) {
+  transform: rotate(0.75deg);
+}
+
+.dayCard::before {
+  background: var(--tape);
+  content: '';
+  height: 22px;
+  left: 50%;
+  position: absolute;
+  top: -11px;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 84px;
+  z-index: 1;
+}
+
+.dayCard:nth-child(even)::before {
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.dayCard:hover {
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 30%),
+    0 18px 40px rgb(89 150 146 / 20%);
+  transform: rotate(0) translateY(-4px);
+}
+
+/* Day photo, pasted in like a print */
+.photoFrame {
+  margin: -8px -6px 18px;
+}
+
+.photo {
+  aspect-ratio: 3 / 2;
+  background: var(--paper-shade);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img {
+  transition: transform 0.6s ease;
+}
+
+.dayCard:hover .photo img {
+  transform: scale(1.04);
+}
+
+.credit {
+  color: var(--ink-soft);
+  font-size: 10px;
+  margin-top: 6px;
+  text-align: right;
+}
+
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.credit a:hover {
+  color: var(--color-primary-dark);
+}
+
+.dayHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.dayNumber {
+  border: 1.5px solid var(--color-primary-dark);
+  border-radius: 4px;
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.15em;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.dayDate {
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-xl);
+}
+
+.dayCity {
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dayTheme {
+  color: var(--ink-soft);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.stopList {
+  border-top: 1.5px dashed rgb(61 107 104 / 35%);
+  list-style: none;
+  margin-top: 16px;
+  padding-top: 10px;
+}
+
+.stop {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 6px 18px;
+  position: relative;
+}
+
+.stop::before {
+  background: var(--color-primary);
+  border-radius: 50%;
+  content: '';
+  height: 6px;
+  left: 2px;
+  position: absolute;
+  top: 13px;
+  width: 6px;
+}
+
+.stopName {
+  align-items: center;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-sm);
+  gap: 8px;
+}
+
+.stopNote {
+  color: var(--ink-soft);
+  font-size: var(--font-size-xs);
+  margin-top: 2px;
+}
+
+.stay {
+  border-top: 1.5px dashed rgb(61 107 104 / 35%);
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-xl);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+/* Rubber-stamp look */
+.booked {
+  border: 1.5px solid var(--color-primary-dark);
+  border-radius: 3px;
+  color: var(--color-primary-dark);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+  padding: 0 6px;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img,
+  .dayCard {
+    transition: none;
+  }
+}
+
+/* Tablet */
+@media (width <= 968px) {
+  .dayGrid {
+    grid-template-columns: 1fr;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 560px;
+  }
+}
+
+/* Mobile */
+@media (width <= 640px) {
+  .dayGrid {
+    row-gap: 32px;
+  }
+
+  .dayCard,
+  .dayCard:nth-child(even) {
+    padding: 24px 18px 20px;
+    transform: none;
+  }
+
+  .dayCity {
+    font-size: 32px;
+  }
+}
