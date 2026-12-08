@@ -5,7 +5,6 @@ export const classicDeviledEggs: Recipe = {
   cookTime: '12 minutes',
   description:
     'Simple and delicious deviled eggs with a creamy filling, garnished with paprika and fresh chives.',
-  featured: true,
   id: 'classic-deviled-eggs',
   ingredients: [
     '6 large eggs',

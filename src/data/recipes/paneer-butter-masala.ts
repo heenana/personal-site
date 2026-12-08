@@ -4,7 +4,6 @@ export const paneerButterMasala: Recipe = {
   category: ['main dish', 'dinner', 'lunch'],
   description:
     'A rich and creamy Indian curry with soft paneer cubes in a tomato-based sauce.',
-  featured: false,
   id: 'paneer-butter-masala',
   ingredients: [
     '400g paneer, cubed',

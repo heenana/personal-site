@@ -13,7 +13,6 @@ export interface Recipe {
   name: string;
   category: string[];
   photo: string;
-  featured: boolean;
   description?: string;
   ingredients?: (string | LinkedIngredient)[];
   instructions?: (string | InstructionStep)[];

@@ -5,7 +5,6 @@ export const curryVinaigrette: Recipe = {
   cookTime: '0 minutes',
   description:
     'A sweet and savory vinaigrette with warm curry spices, perfect for salads with apples, nuts, and greens.',
-  featured: false,
   id: 'curry-vinaigrette-dressing',
   ingredients: [
     '4 tablespoons extra virgin olive oil',

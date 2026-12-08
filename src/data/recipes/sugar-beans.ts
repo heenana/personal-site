@@ -4,7 +4,6 @@ export const sugarBeans: Recipe = {
   category: ['main dish', 'dinner', 'lunch'],
   description:
     'A hearty and comforting South African dish of slow-cooked beans in a rich tomato sauce.',
-  featured: true,
   id: 'sugar-beans',
   ingredients: [
     '2 cups dried sugar beans (or pinto or kidney beans)',

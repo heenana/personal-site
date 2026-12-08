@@ -4,7 +4,6 @@ export const heenasSignatureSalad: Recipe = {
   category: ['side', 'lunch'],
   cookTime: '15 minutes',
   // description: "A vibrant and flavorful salad featuring quinoa, crisp red apples, walnuts, and mixed greens tossed in a homemade curry vinaigrette.",
-  featured: true,
   id: 'heenas-signature-salad',
   ingredients: [
     '1 cup quinoa, uncooked',

@@ -1,0 +1,761 @@
+/* DualZone Dinners — a recipe box, sibling to the /trips travel journal */
+.container {
+  --paper: #f6f1e7;
+  --paper-shade: #ebe3d3;
+  --ink: #2b2a27;
+  --ink-soft: #6b665c;
+  --rule: rgb(89 150 146 / 22%);
+  --margin-line: rgb(196 85 58 / 45%);
+  --tape: rgb(89 150 146 / 55%);
+  --meat: #b8452c;
+  --veg: #3d7448;
+
+  background:
+    radial-gradient(circle at 12% 8%, rgb(196 85 58 / 10%), transparent 38%),
+    radial-gradient(circle at 88% 30%, rgb(79 138 91 / 10%), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgb(89 150 146 / 8%), transparent 45%),
+    var(--color-background);
+  min-height: 100vh;
+}
+
+.main {
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 48px 32px 112px;
+}
+
+.backLink {
+  color: var(--color-text-secondary);
+  display: inline-block;
+  font-size: var(--font-size-sm);
+  margin-bottom: 24px;
+  transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+  color: var(--color-primary);
+}
+
+/* Header */
+.header {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: var(--font-size-2xl);
+  margin-bottom: 4px;
+  transform: rotate(-2deg);
+}
+
+.header h1 {
+  color: var(--color-text-primary);
+  font-size: 56px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+}
+
+.ornament {
+  background: linear-gradient(var(--color-primary), var(--color-primary)) center / 100% 1px no-repeat;
+  display: block;
+  height: 9px;
+  margin: 28px auto;
+  position: relative;
+  width: 120px;
+}
+
+.ornament::after {
+  background: var(--color-background);
+  border: 1px solid var(--color-primary);
+  content: "";
+  height: 7px;
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%) rotate(45deg);
+  width: 7px;
+}
+
+.lead {
+  color: var(--color-gray-700);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  margin: 0 auto;
+  max-width: 60ch;
+}
+
+.meatText,
+.vegText {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.meatText {
+  color: #e07a5f;
+}
+
+.vegText {
+  color: #7fb88b;
+}
+
+/* Quick facts — a three-column band */
+.notes {
+  border-bottom: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0 auto 88px;
+  max-width: 960px;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 28px 30px;
+}
+
+.note + .note {
+  border-left: 1px solid var(--color-border);
+}
+
+.noteNumber {
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.note strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.note > span:last-child {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 96px;
+  scroll-margin-top: 24px;
+}
+
+.sectionHeader {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.sectionHeader h2 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.sectionAside {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+}
+
+/* Search */
+.srOnly {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.searchRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.search {
+  align-items: center;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 8px 20px rgb(0 0 0 / 30%);
+  color: var(--ink-soft);
+  display: flex;
+  flex: 1 1 320px;
+  gap: 10px;
+  max-width: 520px;
+  padding: 0 16px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.search:focus-within {
+  box-shadow:
+    0 0 0 2px var(--color-primary),
+    0 8px 20px rgb(0 0 0 / 30%);
+}
+
+.search svg {
+  flex: none;
+  height: 18px;
+  width: 18px;
+}
+
+.search input {
+  background: none;
+  border: none;
+  color: var(--ink);
+  flex: 1;
+  font-size: var(--font-size-base);
+  min-height: 48px;
+  min-width: 0;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.resultCount {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.empty {
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 25%),
+    0 10px 24px rgb(0 0 0 / 30%);
+  color: var(--ink);
+  margin: 8px auto 0;
+  max-width: 420px;
+  padding: 28px 24px 24px;
+  text-align: center;
+}
+
+.empty p {
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.empty button {
+  background: var(--ink);
+  border: none;
+  border-radius: 999px;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+.empty button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Cuisine filter — index-card divider tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.tabs button {
+  background: var(--color-background-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 10px 10px 4px 4px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  min-height: 40px;
+  padding: 0 16px;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.tabs button:hover {
+  color: var(--color-text-primary);
+  transform: translateY(-2px);
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Recipe index cards */
+.grid {
+  display: grid;
+  gap: 48px 36px;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 8px;
+}
+
+.card {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      var(--rule) 31px 32px
+    )
+    0 92px / 100% calc(100% - 92px) no-repeat,
+    var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 12px 28px rgb(0 0 0 / 35%);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 18px;
+  position: relative;
+  transform: rotate(-0.6deg);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.card:nth-child(3n + 2) {
+  transform: rotate(0.4deg);
+}
+
+.card:nth-child(3n) {
+  transform: rotate(-0.25deg);
+}
+
+.card::before {
+  background: var(--tape);
+  content: "";
+  height: 22px;
+  left: 50%;
+  position: absolute;
+  top: -11px;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 84px;
+}
+
+.card:nth-child(even)::before {
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 30%),
+    0 22px 44px rgb(89 150 146 / 22%);
+  transform: rotate(0) translateY(-8px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 6px;
+}
+
+.cardHeader {
+  align-items: baseline;
+  border-bottom: 1px solid var(--margin-line);
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -22px 14px;
+  padding: 0 22px 10px;
+}
+
+.number {
+  color: var(--meat);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  line-height: 1;
+}
+
+.cuisine {
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.proteins {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin-bottom: 18px;
+}
+
+.meatRow,
+.vegRow {
+  align-items: baseline;
+  color: var(--ink);
+  display: grid;
+  font-size: var(--font-size-sm);
+  gap: 12px;
+  grid-template-columns: 40px minmax(0, 1fr);
+  line-height: 1.45;
+  padding: 4px 0;
+}
+
+.meatRow span,
+.vegRow span {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.meatRow span {
+  color: var(--meat);
+}
+
+.vegRow span {
+  color: var(--veg);
+}
+
+.cardFooter {
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  display: flex;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  justify-content: space-between;
+  letter-spacing: 0.12em;
+  margin-top: auto;
+  padding-top: 10px;
+  text-transform: uppercase;
+}
+
+.cardFooter span:last-child {
+  color: var(--veg);
+}
+
+.treat {
+  background: var(--ink);
+  border-radius: 2px;
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  position: absolute;
+  right: 18px;
+  text-transform: uppercase;
+  top: -10px;
+  z-index: 2;
+}
+
+/* Protein pantry — a notebook page */
+.notebook {
+  background:
+    linear-gradient(
+      to right,
+      transparent 0 56px,
+      var(--margin-line) 56px 58px,
+      transparent 58px
+    ),
+    var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 16px 40px rgb(0 0 0 / 35%);
+  color: var(--ink);
+  overflow-x: auto;
+  padding: 28px 32px 28px 80px;
+  position: relative;
+}
+
+.notebook::before {
+  background: var(--tape);
+  content: "";
+  height: 26px;
+  left: 64px;
+  position: absolute;
+  top: -12px;
+  transform: rotate(-6deg);
+  width: 110px;
+}
+
+.notebookIntro {
+  color: var(--ink-soft);
+  font-size: var(--font-size-base);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+  margin-bottom: 16px;
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  padding-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.table td {
+  color: var(--ink-soft);
+  line-height: var(--line-height-normal);
+}
+
+.table td strong {
+  color: var(--ink);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gram {
+  color: var(--veg);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Veggie sides — small recipe slips */
+.sides {
+  display: grid;
+  gap: 32px 28px;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  padding-top: 8px;
+}
+
+.side {
+  background: var(--paper);
+  border-radius: 3px;
+  border-top: 3px solid var(--veg);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 25%),
+    0 10px 22px rgb(0 0 0 / 30%);
+  color: var(--ink);
+  padding: 18px 18px 20px;
+}
+
+.sideTop {
+  align-items: flex-start;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sideTop strong {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cal {
+  color: var(--ink-soft);
+  flex: none;
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  padding-top: 4px;
+  text-transform: uppercase;
+}
+
+.side p {
+  color: var(--ink-soft);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.footnote {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .tabs button {
+    transition: none;
+  }
+}
+
+/* Tablet */
+@media (width <= 968px) {
+  .main {
+    padding: 40px 40px 96px;
+  }
+
+  .header h1 {
+    font-size: var(--font-size-4xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sides {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .note {
+    padding: 24px 20px;
+  }
+}
+
+/* Mobile */
+@media (width <= 640px) {
+  .main {
+    padding: 32px 20px 72px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .subtitle,
+  .lead {
+    font-size: var(--font-size-base);
+  }
+
+  .notes {
+    grid-template-columns: 1fr;
+    margin-bottom: 64px;
+  }
+
+  .note {
+    padding: 20px 4px;
+  }
+
+  .note + .note {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section {
+    margin-bottom: 72px;
+  }
+
+  .sectionHeader h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .grid {
+    gap: 40px;
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .card:nth-child(3n + 2),
+  .card:nth-child(3n) {
+    transform: rotate(-0.3deg);
+  }
+
+  .card:nth-child(even) {
+    transform: rotate(0.3deg);
+  }
+
+  .sides {
+    grid-template-columns: 1fr;
+  }
+
+  .notebook {
+    background: var(--paper);
+    padding: 24px 18px;
+    transform: none;
+  }
+
+  .notebook::before {
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  /* Stack table rows into ruled entries */
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    gap: 2px;
+    padding: 12px 0;
+  }
+
+  .table td {
+    border: none;
+    padding: 0;
+  }
+
+  .table .num {
+    text-align: left;
+  }
+
+  .table td:not(:first-child)::before {
+    color: var(--meat);
+    content: attr(data-label) ": ";
+    font-weight: var(--font-weight-semibold);
+  }
+}
