@@ -64,6 +64,47 @@ const searchIndex = new Map(
   ]),
 );
 
+const PotIllustration: FC = () => (
+  <svg
+    aria-hidden="true"
+    className={styles.potArt}
+    fill="none"
+    viewBox="0 0 220 120"
+  >
+    <g
+      stroke="currentColor"
+      strokeDasharray="3 6"
+      strokeLinecap="round"
+      strokeWidth="1.6"
+    >
+      <path d="M78 38 C 70 26, 86 20, 78 6" />
+      <path d="M110 38 C 102 26, 118 20, 110 6" />
+      <path d="M142 38 C 134 26, 150 20, 142 6" />
+    </g>
+    <rect fill="#f6f1e7" height="6" rx="3" width="24" x="98" y="40" />
+    <path d="M44 54 Q110 36 176 54 Z" fill="#f6f1e7" />
+    <path d="M46 58 H110 V112 H60 Q46 112 46 98 Z" fill="#c4553a" />
+    <path d="M110 58 H174 V98 Q174 112 160 112 H110 Z" fill="#4f8a5b" />
+    <line stroke="#f6f1e7" strokeWidth="2" x1="110" x2="110" y1="58" y2="112" />
+    <path
+      d="M46 68 H34 Q28 68 28 74 Q28 80 34 80 H46"
+      stroke="#f6f1e7"
+      strokeWidth="3"
+    />
+    <path
+      d="M174 68 H186 Q192 68 192 74 Q192 80 186 80 H174"
+      stroke="#f6f1e7"
+      strokeWidth="3"
+    />
+    <text fill="#f6f1e7" fontSize="16" fontWeight="700" x="72" y="92">
+      A
+    </text>
+    <text fill="#f6f1e7" fontSize="16" fontWeight="700" x="137" y="92">
+      B
+    </text>
+  </svg>
+);
+
 const InstantPotRecipes: FC = () => {
   const [cuisine, setCuisine] = useState<string>('All');
   const [query, setQuery] = useState('');
@@ -101,6 +142,7 @@ const InstantPotRecipes: FC = () => {
             Two pots, one sauce, dinner for everyone
           </p>
           <span aria-hidden="true" className={styles.ornament} />
+          <PotIllustration />
           <p className={`${styles.lead} ${lora.className}`}>
             15 weeknight dinners for the Ninja MultiPot DualZone. Both pots
             share one sauce and one set of vegetables, with meat in{' '}
@@ -109,7 +151,8 @@ const InstantPotRecipes: FC = () => {
           </p>
         </header>
 
-        <ul className={styles.notes}>
+        {/* Hidden for now; remove `hidden` to show the quick facts again */}
+        <ul hidden className={styles.notes}>
           {notes.map(({ title, text }, i) => (
             <li key={title} className={styles.note}>
               <span className={`${styles.noteNumber} ${playfair.className}`}>
