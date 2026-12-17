@@ -86,7 +86,7 @@ const Intro: FC = () => (
       </figure>
     </section>
 
-    <section aria-labelledby="explore" className={styles.explore}>
+    <section hidden aria-labelledby="explore" className={styles.explore}>
       <h2 className={styles.exploreLabel} id="explore">
         Around the site
       </h2>
