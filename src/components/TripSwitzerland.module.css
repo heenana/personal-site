@@ -75,6 +75,39 @@
   position: relative;
 }
 
+.heroImage img {
+  transition: transform 0.8s ease;
+}
+
+.heroImage:hover img {
+  transform: scale(1.03);
+}
+
+.heroCaption {
+  background: linear-gradient(to top, rgb(20 18 16 / 80%), rgb(20 18 16 / 0%));
+  bottom: 0;
+  color: #f4efe6;
+  font-family: var(--font-serif), serif;
+  font-size: 16px;
+  font-style: italic;
+  left: 0;
+  line-height: 1.4;
+  opacity: 0;
+  padding: 64px 130px 20px 24px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.heroImage:hover .heroCaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .heroContent {
   align-items: baseline;
   color: var(--ink);
@@ -420,7 +453,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .highlightCard {
+  .highlightCard,
+  .heroImage img,
+  .heroCaption {
     transition: none;
   }
 }

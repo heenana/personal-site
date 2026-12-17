@@ -82,7 +82,6 @@ const Intro: FC = () => (
             style={{ objectFit: 'cover' }}
           />
         </div>
-        <figcaption>pumpkin patch season</figcaption>
       </figure>
     </section>
 

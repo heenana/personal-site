@@ -28,10 +28,10 @@ const highlights: { icon: TripIconName; sub: string; title: string }[] = [
 ];
 
 const route = [
-  { days: '1-3', location: 'Lucerne & Mt. Pilatus', photo: '/trips/switzerland/day-1.jpg', type: 'Lake & Alpine' },
-  { days: '4', location: 'Kandersteg & Oeschinensee', photo: '/trips/switzerland/day-4.jpg', type: 'Lake Day' },
-  { days: '4-7', location: 'Grindelwald & Interlaken', photo: '/trips/switzerland/day-5.jpg', type: 'Jungfrau Region' },
-  { days: '8-9', location: 'Zürich', photo: '/trips/switzerland/day-8.jpg', type: 'City & Culture' },
+  { days: '1-3', location: 'Lucerne & Mt. Pilatus', photo: '/trips/switzerland/lucerne-jesuit-church.jpg', type: 'Lake & Alpine' },
+  { days: '4', location: 'Kandersteg & Oeschinensee', photo: '/trips/switzerland/oeschinensee.jpg', type: 'Lake Day' },
+  { days: '4-7', location: 'Grindelwald & Interlaken', photo: '/trips/switzerland/interlaken-jungfrau.jpg', type: 'Jungfrau Region' },
+  { days: '8-9', location: 'Zürich', photo: '/trips/switzerland/zurich-limmat.jpg', type: 'City & Culture' },
 ];
 
 const TripSwitzerland: FC = () => {
@@ -61,11 +61,14 @@ const TripSwitzerland: FC = () => {
             <Image
               fill
               priority
-              alt="Oeschinensee above Kandersteg"
+              alt="Snowy peaks above the Oeschinen meadow near Kandersteg"
               sizes="100vw"
-              src="https://images.unsplash.com/photo-1527095655060-4026c4af2b25?w=1600&q=80"
+              src="/trips/switzerland/oeschinen-peaks-hero.jpg"
               style={{ objectFit: 'cover' }}
             />
+            <span aria-hidden className={styles.heroCaption}>
+              Snowy peaks above the Oeschinen meadow near Kandersteg
+            </span>
             <span aria-hidden="true" className={styles.stamp}>
               <span className={styles.stampIcon}>🏔️</span>
               <span className={styles.stampCode}>CH</span>

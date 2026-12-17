@@ -71,6 +71,31 @@
   transform: scale(1.04);
 }
 
+.photoCaption {
+  background: linear-gradient(to top, rgb(20 18 16 / 82%), rgb(20 18 16 / 0%));
+  bottom: 0;
+  color: #f4efe6;
+  font-family: var(--font-serif), serif;
+  font-size: 14px;
+  font-style: italic;
+  left: 0;
+  line-height: 1.4;
+  opacity: 0;
+  padding: 40px 16px 12px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.photo:hover .photoCaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .credit {
   color: var(--ink-soft);
   font-size: 10px;
@@ -189,6 +214,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .photo img,
+  .photoCaption,
   .dayCard {
     transition: none;
   }

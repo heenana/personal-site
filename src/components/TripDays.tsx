@@ -26,14 +26,23 @@ const TripDays: FC<{ days: Day[]; photos?: Record<string, DayPhoto> }> = ({
                 src={photos[day.date].src}
                 style={{ objectFit: 'cover' }}
               />
+              <span aria-hidden className={styles.photoCaption}>
+                {photos[day.date].alt}
+              </span>
             </div>
-            <figcaption className={styles.credit}>
-              Photo:{' '}
-              <a href={photos[day.date].source} rel="noreferrer" target="_blank">
-                {photos[day.date].credit}
-              </a>{' '}
-              · {photos[day.date].license}
-            </figcaption>
+            {photos[day.date].credit && (
+              <figcaption className={styles.credit}>
+                Photo:{' '}
+                <a
+                  href={photos[day.date].source}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {photos[day.date].credit}
+                </a>{' '}
+                · {photos[day.date].license}
+              </figcaption>
+            )}
           </figure>
         )}
         <div className={styles.dayHeader}>

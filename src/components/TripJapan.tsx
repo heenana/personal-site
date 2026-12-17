@@ -29,12 +29,12 @@ const highlights: { icon: TripIconName; sub: string; title: string }[] = [
 ];
 
 const route = [
-  { days: '1-4', location: 'Tokyo', photo: '/trips/japan/day-1.jpg', type: 'City & Food' },
-  { days: '4', location: 'Yokohama', photo: '/trips/japan/day-4.jpg', type: 'Day Trip' },
-  { days: '5-7', location: 'Osaka', photo: '/trips/japan/day-5.jpg', type: 'Street Food & Spas' },
-  { days: '7', location: 'Nara', photo: '/trips/japan/day-7.jpg', type: 'Day Trip' },
-  { days: '8-11', location: 'Kyoto', photo: '/trips/japan/day-10.jpg', type: 'Temples & Tea' },
-  { days: '11-14', location: 'Tokyo', photo: '/trips/japan/day-13.jpg', type: 'Shopping & Farewells' },
+  { days: '1-4', location: 'Tokyo', photo: '/trips/japan/asakusa-hozomon.jpg', type: 'City & Food' },
+  { days: '4', location: 'Yokohama', photo: '/trips/japan/yokohama-red-brick.jpg', type: 'Day Trip' },
+  { days: '5-7', location: 'Osaka', photo: '/trips/japan/dotonbori-ebisu.jpg', type: 'Street Food & Spas' },
+  { days: '7', location: 'Nara', photo: '/trips/japan/nara-deer.jpg', type: 'Day Trip' },
+  { days: '8-11', location: 'Kyoto', photo: '/trips/japan/fushimi-inari.jpg', type: 'Temples & Tea' },
+  { days: '11-14', location: 'Tokyo', photo: '/trips/japan/shinjuku-gyoen.jpg', type: 'Shopping & Farewells' },
 ];
 
 const TripJapan: FC = () => {
@@ -64,11 +64,14 @@ const TripJapan: FC = () => {
             <Image
               fill
               priority
-              alt="Japan"
+              alt="Kiyomizu-dera lit up at night above autumn maples"
               sizes="100vw"
-              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&q=80"
+              src="/trips/japan/kiyomizu-night-hero.jpg"
               style={{ objectFit: 'cover' }}
             />
+            <span aria-hidden className={styles.heroCaption}>
+              Kiyomizu-dera lit up at night above autumn maples
+            </span>
             <span aria-hidden="true" className={styles.stamp}>
               <span className={styles.stampIcon}>🗻</span>
               <span className={styles.stampCode}>JP</span>

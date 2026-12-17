@@ -16,7 +16,7 @@ export interface Day {
 export interface DayPhoto {
   src: string;
   alt: string;
-  credit: string;
-  license: string;
-  source: string;
+  credit?: string;
+  license?: string;
+  source?: string;
 }

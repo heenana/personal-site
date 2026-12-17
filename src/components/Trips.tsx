@@ -37,8 +37,7 @@ const trips: Trip[] = [
     dates: 'June 19–27, 2026',
     description:
       'Nine days of lakes, trains, and alpine trails, from the summit of Mt. Pilatus and turquoise Oeschinensee to paragliding over Interlaken and hikes above Grindelwald.',
-    image:
-      'https://images.unsplash.com/photo-1527095655060-4026c4af2b25?w=1200&q=80',
+    image: '/trips/switzerland/oeschinen-peaks-card.jpg',
     highlights: ['Mt. Pilatus', 'Oeschinensee', 'Paragliding', 'Bachalpsee'],
     stamp: { icon: '🏔️', code: 'CH' },
   },
@@ -49,8 +48,7 @@ const trips: Trip[] = [
     dates: 'Nov 13–26, 2026',
     description:
       "Two autumn weeks of temples, neon-lit streets, and far too much matcha. From Tokyo's bustling energy to Osaka's street food and Kyoto's timeless beauty.",
-    image:
-      'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80',
+    image: '/trips/japan/kiyomizu-night-card.jpg',
     highlights: ['Fushimi Inari', 'Kimono in Kyoto', 'Nara Park', 'Shibuya Sky'],
     stamp: { icon: '🗻', code: 'JP' },
   },
