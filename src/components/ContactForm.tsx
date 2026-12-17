@@ -7,28 +7,36 @@ const ContactForm: FC = () => {
 
   if (state.succeeded) {
     return (
-      <p className={styles.submission}>
-        Thanks for reaching out! Your message has been received, and I&apos;ll
-        get back to you soon.
-      </p>
+      <div className={styles.submission}>
+        <p className={styles.thanks}>Thank you!</p>
+        <p>
+          Your message has been received, and I&apos;ll get back to you soon.
+        </p>
+      </div>
     );
   }
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
+      <p className={styles.salutation}>Dear Heena,</p>
       <div className={styles.formGroup}>
         <label className={styles.label} htmlFor="email">
-          Email
+          Your email
         </label>
         <input
           required
           className={styles.input}
           id="email"
           name="email"
-          placeholder="your.email@example.com"
+          placeholder="you@example.com"
           type="email"
         />
-        <ValidationError errors={state.errors} field="email" prefix="Email" />
+        <ValidationError
+          className={styles.error}
+          errors={state.errors}
+          field="email"
+          prefix="Email"
+        />
       </div>
       <div className={styles.formGroup}>
         <label className={styles.label} htmlFor="message">
@@ -39,17 +47,22 @@ const ContactForm: FC = () => {
           className={styles.textarea}
           id="message"
           name="message"
-          placeholder="Your message here..."
+          placeholder="Write your note here…"
           rows={6}
         />
         <ValidationError
+          className={styles.error}
           errors={state.errors}
           field="message"
           prefix="Message"
         />
       </div>
-      <button className={styles.submitButton} type="submit">
-        Send Message
+      <button
+        className={styles.submitButton}
+        disabled={state.submitting}
+        type="submit"
+      >
+        Send message <span aria-hidden="true">→</span>
       </button>
     </form>
   );

@@ -1,4 +1,3 @@
-import Header from '@/components/Header';
 import styles from './recipe.module.css';
 import Image from 'next/image';
 import { Caveat, Lora, Playfair_Display, Work_Sans } from 'next/font/google';
@@ -80,7 +79,6 @@ export default async function RecipePage({
 
   return (
     <>
-      <Header />
       <div className={styles.container}>
         <main className={styles.main}>
           <Link className={`${styles.backLink} ${workSans.className}`} href="/recipes">

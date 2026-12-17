@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import PageHeader from './PageHeader';
 import styles from './Experience.module.css';
 
 const experiences = [
@@ -13,9 +14,10 @@ const experiences = [
     company: 'Venue.sh',
     description:
       'Driving design system initiatives and technical architecture decisions for component library development. Collaborating with leadership on UX/UI redesign and mentoring engineering teams.',
+    end: 'Present',
     location: 'Remote',
-    period: 'July 2024 - Present',
     position: 'Senior Software Engineer',
+    start: 'Jul 2024',
     technologies: ['React', 'TypeScript', 'Material UI', 'Storybook', 'SCSS'],
   },
   {
@@ -29,9 +31,10 @@ const experiences = [
     company: 'Dictionary.com',
     description:
       'Led a team of 3 front-end engineers to rebuild sections of the site and launch a sitewide redesign. Contributed high-quality code across the stack while managing team activities and cross-functional collaboration.',
+    end: 'Jul 2024',
     location: 'Remote',
-    period: 'March 2023 - July 2024',
     position: 'Engineering Manager & Team Lead',
+    start: 'Mar 2023',
     technologies: [
       'React',
       'Redux',
@@ -53,9 +56,10 @@ const experiences = [
     company: 'Dictionary.com',
     description:
       'Launched new Grammar Coach features and redesign. Led the Grammar Coach team as interim manager, fostering growth and addressing issues through effective communication.',
+    end: 'Mar 2023',
     location: 'Remote',
-    period: 'October 2021 - March 2023',
     position: 'Senior Software Engineer',
+    start: 'Oct 2021',
     technologies: [
       'React',
       'Redux',
@@ -76,9 +80,10 @@ const experiences = [
     company: 'Dictionary.com',
     description:
       'Led the Example Sentences initiative and transitioned from back-end to full-stack engineering.',
+    end: 'Oct 2021',
     location: 'Oakland, CA',
-    period: 'April 2020 - October 2021',
     position: 'Software Engineer',
+    start: 'Apr 2020',
     technologies: [
       'React',
       'Redux',
@@ -99,9 +104,10 @@ const experiences = [
     company: "Macy's",
     description:
       'Sole back-end engineer in the Search and Discovery domain. Led back-end development for header and search/browse page features.',
+    end: '2020',
     location: 'San Francisco, CA',
-    period: '2017 - 2020',
     position: 'Software Engineer',
+    start: '2017',
     technologies: [
       'Java',
       'Spring Framework',
@@ -118,9 +124,10 @@ const experiences = [
     company: "Macy's",
     description:
       'Responsible for front-end deliverables and development on the Digital Support team.',
+    end: 'Aug 2016',
     location: 'San Francisco, CA',
-    period: 'June 2016 - August 2016',
     position: 'Software Engineer Intern',
+    start: 'Jun 2016',
     technologies: [
       'JavaScript',
       'Backbone.js',
@@ -132,52 +139,49 @@ const experiences = [
   },
 ];
 
+// Each employer gets its own card stock
+const STOCK: Record<string, string> = {
+  'Dictionary.com': styles.navy,
+  "Macy's": styles.oxblood,
+  'Venue.sh': styles.venue,
+};
+
 const Experience: FC = () => (
-  <div className={styles.container}>
-    <main className={styles.main}>
-      <h1 className={styles.title}>Experience</h1>
-      <p className={styles.subtitle}>
-        My professional journey in software development
-      </p>
-      <div className={styles.timeline}>
-        {experiences.map((exp) => (
-          <div
-            key={`${exp.company}-${exp.position}`}
-            className={styles.timelineItem}
-          >
-            <div className={styles.timelineDot}></div>
-            <div className={styles.experienceCard}>
-              <div className={styles.cardHeader}>
-                <div>
-                  <h2 className={styles.position}>{exp.position}</h2>
-                  <p className={styles.company}>{exp.company}</p>
-                </div>
-                <div className={styles.cardMeta}>
-                  <span className={styles.period}>{exp.period}</span>
-                  <span className={styles.location}>📍{exp.location}</span>
-                </div>
-              </div>
-              <div className={styles.achievements}>
-                <ul>
-                  {/* TODO: Fix the keys in this file */}
-                  {exp.achievements.map((achievement, idx) => (
-                    <li key={idx}>{achievement}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className={styles.technologies}>
-                {exp.technologies.map((tech, idx) => (
-                  <span key={idx} className={styles.techTag}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </main>
-  </div>
+  <main className={styles.main}>
+    <PageHeader eyebrow="where I've been" title="Experience">
+      Eight years of building, leading and shipping
+    </PageHeader>
+
+    <ol className={styles.timeline}>
+      {experiences.map((exp, i) => (
+        <li
+          key={`${exp.company}-${exp.position}`}
+          className={`${styles.item} ${i === 0 ? styles.current : ''}`}
+        >
+          <span aria-hidden="true" className={styles.dot} />
+          <article className={`${styles.card} ${STOCK[exp.company] ?? ''}`}>
+            <header className={styles.cardTop}>
+              <p className={styles.company}>{exp.company}</p>
+              <p className={styles.dates}>
+                {exp.start} – {exp.end}
+              </p>
+            </header>
+            <h2 className={styles.position}>{exp.position}</h2>
+            <p className={styles.location}>{exp.location}</p>
+            <ul className={styles.achievements}>
+              {exp.achievements.map((achievement) => (
+                <li key={achievement}>{achievement}</li>
+              ))}
+            </ul>
+            <p className={styles.tech}>
+              <span className={styles.srOnly}>Built with </span>
+              {exp.technologies.join('  ·  ')}
+            </p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </main>
 );
 
 export default Experience;

@@ -3,34 +3,47 @@
 :root {
   /* ===== COLORS ===== */
 
-  /* Primary */
+  /* Primary (teal) */
   --color-primary: #599692;
   --color-primary-hover: #4a807c;
   --color-primary-dark: #3d6b68;
+  --color-primary-light: #7fb3ae;
 
-  /* Neutral Grays */
-  --color-gray-900: #dfe5ec;
-  --color-gray-700: #a8b2c0;
-  --color-gray-600: #7d8a9a;
-  --color-gray-500: #626c7d;
-  --color-gray-300: #3d4555;
-  --color-gray-200: #2a3144;
-  --color-gray-100: #384670;
-  --color-gray-50: #11172a;
+  /* Accent (terracotta) */
+  --color-accent: #c4553a;
+  --color-accent-light: #e07a5f;
 
-  /* Semantic Colors */
-  --color-background: #1a1a1a;
-  --color-background-elevated: #252525;
-  --color-text-primary: #dfe5ec;
-  --color-text-secondary: #a8b2c0;
-  --color-border: #333;
-  --color-accent-light: #599692;
-  --color-overlay: rgb(37 37 37 / 95%);
-  --color-recipe-heading: #599692;
+  /* Warm neutrals on the dark page */
+  --color-gray-700: #b9b1a3;
+
+  /* Semantic */
+  --color-background: #181715;
+  --color-background-elevated: #22201d;
+  --color-text-primary: #efe9de;
+  --color-text-secondary: #aaa295;
+  --color-text-muted: #7f786c;
+  --color-border: #35312b;
+
+  /* Paper & ink, for cards that sit on the dark page */
+  --paper: #f6f1e7;
+  --paper-shade: #ebe3d3;
+  --ink: #2b2a27;
+  --ink-soft: #6b665c;
+  --rule: rgb(89 150 146 / 22%);
+  --tape: rgb(89 150 146 / 55%);
+  --shadow-card:
+    0 1px 2px rgb(0 0 0 / 30%),
+    0 12px 28px rgb(0 0 0 / 35%);
+  --shadow-card-hover:
+    0 2px 4px rgb(0 0 0 / 30%),
+    0 22px 44px rgb(89 150 146 / 18%);
 
   /* ===== TYPOGRAPHY ===== */
 
-  /* Font Sizes - Mobile First */
+  /* Families come from next/font in app/fonts.ts:
+     --font-display, --font-serif, --font-sans, --font-hand */
+
+  /* Font Sizes */
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-base: 16px;
@@ -52,11 +65,15 @@
   /* Letter Spacing */
   --letter-spacing-tight: 0.04em;
   --letter-spacing-normal: 0.08em;
+  --letter-spacing-caps: 0.16em;
 
   /* Line Heights */
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.6;
   --line-height-loose: 1.8;
+
+  /* Layout */
+  --content-width: 1120px;
 
   /* ===== EFFECTS ===== */
 

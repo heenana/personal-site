@@ -1,16 +1,8 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { caveat, lora, playfair, plexMono, workSans } from './fonts';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import './globals.css';
-
-const geistSans = Geist({
-  subsets: ['latin'],
-  variable: '--font-geist-sans',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-});
 
 export const metadata: Metadata = {
   description:
@@ -26,8 +18,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body
+        className={`${workSans.variable} ${playfair.variable} ${lora.variable} ${caveat.variable} ${plexMono.variable}`}
+      >
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

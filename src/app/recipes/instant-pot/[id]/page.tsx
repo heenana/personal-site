@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Header from '@/components/Header';
 import InstantPotRecipe from '@/components/InstantPotRecipe';
 import { dualZoneRecipes } from '@/data/recipes/instant-pot';
 
@@ -31,7 +30,6 @@ export default async function InstantPotRecipePage({
 
   return (
     <>
-      <Header />
       <InstantPotRecipe id={id} />
     </>
   );

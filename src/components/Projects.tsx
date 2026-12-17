@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import PageHeader from './PageHeader';
 import styles from './Projects.module.css';
 
 const projects = [
@@ -46,38 +47,46 @@ const projects = [
   },
 ];
 
+const DOMAINS: Record<string, string> = {
+  'Dictionary.com': 'dictionary.com',
+  "Macy's": 'macys.com',
+  'Venue.sh': 'venue.sh',
+};
+
 const Projects: FC = () => (
-  <div className={styles.container}>
-    <main className={styles.main}>
-      <h1 className={styles.title}>Key Projects</h1>
-      <p className={styles.subtitle}>
-        A selection of impactful projects throughout my career.
-      </p>
+  <main className={styles.main}>
+    <PageHeader eyebrow="selected work" title="Projects">
+      A few highlights from across my career
+    </PageHeader>
 
-      <div className={styles.projectGrid}>
-        {projects.map((project) => (
-          <div key={project.title} className={styles.projectCard}>
-            <div className={styles.cardHeader}>
-              <h2 className={styles.projectTitle}>{project.title}</h2>
-              <span className={styles.company}>{project.company}</span>
-            </div>
-            <p className={styles.projectDescription}>{project.description}</p>
-
-            <div className={styles.technologies}>
-              {project.technologies.map((tech) => (
-                <span
-                  key={`${project.company}-${tech}`}
-                  className={styles.techTag}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+    <ol className={styles.grid}>
+      {projects.map((project, i) => (
+        <li key={project.title} className={styles.window}>
+          <div aria-hidden="true" className={styles.chrome}>
+            <span className={styles.lights}>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className={styles.address}>
+              {DOMAINS[project.company] ?? project.company}
+            </span>
+            <span className={styles.index}>{String(i + 1).padStart(2, '0')}</span>
           </div>
-        ))}
-      </div>
-    </main>
-  </div>
+          <article className={styles.page}>
+            <p className={styles.company}>{project.company}</p>
+            <h2 className={styles.title}>{project.title}</h2>
+            <p className={styles.description}>{project.description}</p>
+            <ul aria-label="Built with" className={styles.tech}>
+              {project.technologies.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </main>
 );
 
 export default Projects;

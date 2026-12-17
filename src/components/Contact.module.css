@@ -1,221 +1,133 @@
-.container {
-  background: var(--color-background);
-  min-height: 100vh;
-}
-
+/* Contact — details on the left, a letter on the right */
 .main {
   margin: 0 auto;
-  max-width: 1200px;
-  padding: 64px 32px;
-}
-
-.title {
-  color: var(--color-text-primary);
-  font-size: 48px;
-  font-weight: var(--font-weight-bold);
-  margin-bottom: 16px;
-  text-align: center;
-}
-
-.subtitle {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-xl);
-  margin-bottom: 64px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
-.submission {
-  font-size: 16px;
-  line-height: 1.25;
-  max-width: 500px;
-  padding-top: 16px;
+  max-width: calc(var(--content-width) + 64px);
+  padding: 72px 32px 104px;
+  width: 100%;
 }
 
 .content {
   align-items: start;
   display: grid;
-  gap: 48px;
-  grid-template-columns: 0.5fr 1.5fr;
+  gap: 72px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  margin: 0 auto;
+  max-width: 1000px;
 }
 
-.contactInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.infoCard {
-  background: var(--color-background-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.icon {
-  font-size: var(--font-size-3xl);
-  margin-bottom: 8px;
-}
-
-.infoCard h2 {
+.heading {
   color: var(--color-text-primary);
+  font-family: var(--font-display), serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+.heading em {
+  color: var(--color-primary-light);
+  font-weight: 400;
+}
+
+.blurb {
+  color: var(--color-gray-700);
+  font-family: var(--font-serif), serif;
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  margin: 0 0 8px;
+  line-height: 1.7;
+  margin-bottom: 36px;
 }
 
-.link {
-  color: var(--color-primary);
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-  transition: color var(--transition-fast);
+.details div {
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding: 16px 0;
 }
 
-.link:hover {
-  color: var(--color-primary-hover);
-  text-decoration: underline;
-}
-
-.text {
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-.socialLinks {
-  background: var(--color-background-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.socialLinks h2 {
-  color: var(--color-text-primary);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  margin: 0 0 16px;
-}
-
-.socials {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.socialLink {
-  align-items: center;
+.details div:last-child {
   border-bottom: 1px solid var(--color-border);
-  color: var(--color-primary);
+}
+
+.details dt {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.details dd {
+  color: var(--color-text-primary);
+  font-family: var(--font-display), serif;
+  font-size: var(--font-size-lg);
+}
+
+.links {
   display: flex;
-  font-weight: var(--font-weight-medium);
-  gap: 8px;
-  padding: 8px 0;
-  text-decoration: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.links a {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
   transition: color var(--transition-fast);
 }
 
-.socialLink:last-child {
-  border-bottom: none;
+.links a:hover {
+  color: var(--color-primary-light);
 }
 
-.socialLink:hover {
-  color: var(--color-primary-hover);
+.links svg {
+  color: var(--color-text-secondary);
+  flex: none;
+  height: 18px;
+  width: 18px;
 }
 
-/* GitHub icon - make it white to match homepage */
-.socialLink:first-child img {
-  filter: brightness(0) invert(1);
+/* The letter */
+.letter {
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 30%),
+    0 24px 56px rgb(0 0 0 / 40%);
+  color: var(--ink);
+  padding: 40px 44px 36px;
+  position: relative;
+  transform: rotate(0.6deg);
 }
 
-.form {
-  background: var(--color-background-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 32px;
+.letter::before {
+  background: var(--tape);
+  content: '';
+  height: 26px;
+  left: 50%;
+  position: absolute;
+  top: -13px;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 120px;
 }
 
-.formGroup {
-  margin-bottom: 24px;
-}
-
-.label {
-  color: var(--color-text-primary);
-  display: block;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  margin-bottom: 8px;
-}
-
-.input,
-.textarea {
-  background-color: var(--color-gray-700);
-  border: 1px solid var(--color-gray-300);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: var(--font-size-base);
-  padding: 12px;
-  transition: border-color var(--transition-fast);
-  width: 100%;
-}
-
-.input:focus,
-.textarea:focus {
-  border-color: var(--color-primary);
-  outline: none;
-}
-
-.textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.submitButton {
-  background-color: var(--color-primary);
-  border: none;
-  border-radius: 8px;
-  color: var(--color-background);
-  cursor: pointer;
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  padding: 16px;
-  width: 100%;
-}
-
-.submitButton:hover {
-  background-color: var(--color-primary-hover);
-}
-
-.submitButton:active {
-  transform: translateY(0);
-}
-
-@media (width <= 968px) {
-  .content {
-    gap: 32px;
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (width <= 640px) {
+@media (width <= 860px) {
   .main {
-    padding: 32px 16px;
+    padding: 48px 20px 80px;
   }
 
-  .title {
-    font-size: var(--font-size-3xl);
+  .content {
+    gap: 56px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .subtitle {
-    font-size: var(--font-size-base);
-    margin-bottom: 32px;
+  .heading {
+    font-size: var(--font-size-4xl);
   }
 
-  .infoCard,
-  .socialLinks {
-    padding: 20px;
-  }
-
-  .form {
-    padding: 24px;
+  .letter {
+    padding: 32px 24px 28px;
+    transform: none;
   }
 }
